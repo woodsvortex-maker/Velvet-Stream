@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <defs>
+    <linearGradient id="check-face" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#83E9C8"/>
+      <stop offset=".52" stop-color="#49CFA5"/>
+      <stop offset="1" stop-color="#2CA77F"/>
+    </linearGradient>
+    <linearGradient id="check-glint" x1="12" y1="3" x2="12" y2="13" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="check-shadow" x="-35%" y="-35%" width="170%" height="180%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.15"/>
+      <feOffset dy="1"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".24"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#check-shadow)">
+    <circle cx="12" cy="11.5" r="8.5" fill="url(#check-face)"/>
+    <path d="M6.2 10.9c0-3.2 2.6-5.8 5.8-5.8s5.8 2.6 5.8 5.8" stroke="url(#check-glint)" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="12" cy="11.5" r="8.2" stroke="#fff" stroke-opacity=".76" stroke-width=".75"/>
+    <path d="m8.1 11.7 2.6 2.5 5.3-5.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

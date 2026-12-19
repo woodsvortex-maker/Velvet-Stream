@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" role="img">
+  <defs>
+    <linearGradient id="shoeFill" x1="10" y1="12" x2="37" y2="37" gradientUnits="userSpaceOnUse"><stop stop-color="#93EEDB"/><stop offset="1" stop-color="#5B9FEA"/></linearGradient>
+    <linearGradient id="shoeLine" x1="8" y1="11" x2="38" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#F0FFFC"/><stop offset="1" stop-color="#B9D7FF" stop-opacity=".74"/></linearGradient>
+  </defs>
+  <path d="m8 28 7.5-2.1 4.2-9.4c.6-1.3 2.3-1.8 3.5-.9l8.4 6.3c1.1.8 2.3 1.4 3.7 1.6l3.1.5c2.2.4 3.8 2.3 3.8 4.6v4.2c0 2.1-1.7 3.8-3.8 3.8H11.8A4.8 4.8 0 0 1 7 31.8v-1.1c0-1.3.4-2.3 1-2.7Z" fill="url(#shoeFill)" fill-opacity=".94" stroke="url(#shoeLine)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="m20 19 3.5 4m1.6-2.5 3.6 4m1.7-2.5 3.1 3.1M9 31h31" stroke="#fff" stroke-opacity=".92" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

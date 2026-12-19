@@ -1,0 +1,48 @@
+# Secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+**/local.properties
+**/*.jks
+**/*.keystore
+**/*.p12
+**/*.pem
+
+# Dependencies and generated output
+node_modules/
+*.log
+.DS_Store
+/builds/
+/previews/
+/dist/
+/out/
+/coverage/
+/android/.gradle/
+/android/**/build/
+*.apk
+*.aab
+
+# Private planning and setup notes — do not publish
+PHASE_ONE_STATUS.md
+GMAIL_SETUP.md
+VOICE_SAMPLE_GUIDE.md
+VOICE_SETUP.md
+EXECUTION_PLAN_SATURDAY.md
+AUTOMATION.md
+ARCHITECTURE.md
+MVP_FUNCTIONS.md
+CALL_SCHEDULING.md
+DESIGN_DECISIONS.md
+MELIA_CAPABILITY_ROADMAP.md
+MELIA_CAPABILITY_ROADMAP_illustrated.pdf
+MELIA_BUILD_ROADMAP.html
+MELIA_BUILD_ROADMAP.pdf
+SUPER_AGENT_BLUEPRINT.md
+APK_Gofile_links.md
+RELEASE_NOTES*.md
+android/README.md
+
+# Private references, drafts, and unshipped Workers
+/design/
+/cloudflare/
+/assets/archive/

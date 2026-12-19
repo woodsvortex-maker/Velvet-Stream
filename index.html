@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Melia — a private voice-first workspace.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Melia">
+  <meta name="melia-image-api" content="">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" as="image" href="assets/splash-background.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/melia-wordmark-gradient.png" fetchpriority="high">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/melia-icon-192.png">
+  <link rel="apple-touch-icon" href="assets/melia-icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Melia</title>
+</head>
+<body>
+  <div class="ambient-backdrop" id="ambientBackdrop" aria-hidden="true">
+    <div class="ambient-scene-layer is-active" id="ambientSceneA"></div>
+    <div class="ambient-scene-layer" id="ambientSceneB"></div>
+    <div class="ambient-scene-wash"></div>
+  </div>
+  <main class="app" id="app" data-state="idle" data-view="home" aria-label="Melia workspace">
+    <div class="splash" id="splash" aria-hidden="true">
+      <img class="splash-wordmark-watermark" src="assets/melia-wordmark-gradient.png" alt="">
+      <div class="splash-icon-field" aria-hidden="true">
+        <span class="splash-float-icon" style="--splash-column:1;--splash-row:1"><img src="assets/splash-icons/headphones.png" alt=""></span>
+        <span class="splash-float-icon" style="--splash-column:2;--splash-row:1"><img src="assets/splash-icons/pencil-cup.png" alt=""></span>
+        <span class="splash-float-icon" style="--splash-column:3;--splash-row:1"><img src="assets/splash-icons/calendar.png" alt=""></span>
+        <span class="splash-float-icon" style="--splash-column:4;--splash-row:1"><img src="assets/splash-icons/airplane.png" alt=""></span>
+        <span class="splash-float-icon" style="--splash-column:5;--splash-row:1"><img src="assets/splash-icons/bottle.png" alt=""></span>
+
+        <span class="splash-float-icon" style="--splash-column:1;--splash-row:2"><img src="assets/splash-icons/pastry.png" alt=""></span>
+        <span class="splash-float-icon" style="--splash-column:2;--splash-row:2"><img src="assets/splash-icons/credit-card.png" alt=""></span>
+        <span class="splash-float-icon" style="--splash-column:3;--splash-row:2"><img src="assets/splash-icons/ghost.png" alt=""></span>
+        <span class="splash-float-icon" style="--splash-column:4;--splash-row:2"><img src="assets/splash-icons/glasses.png" alt=""></span>
+        <span class="splash-float-icon" style="--splash-column:5;--splash-row:2"><img src="assets/splash-icons/piggy-bank.png" alt=""></span>
+
+        <span class="splash-float-icon" style="--splash-column:1;--splash-row:3"><img src="assets/splash-icons/shopping-cart.png" alt=""></span>
+        <span class="splash-float-icon" style="--splash-column:2;--splash-row:3;--splash-offset-y:-66px"><img src="assets/splash-icons/sticky-note.png" alt=""></span>
+        <span class="splash-float-icon" style="--splash-column:4;--splash-row:3;--splash-offset-y:66px"><img src="assets/splash-icons/envelope.png" alt=""></span>
+        <span class="splash-float-icon" style="--splash-column:5;--splash-row:3"><img src="assets/splash-icons/hat.png" alt=""></span>
+
+        <span class="splash-float-icon" style="--splash-column:1;--splash-row:4"><img src="assets/splash-icons/paper-stack.png" alt=""></span>
+        <span class="splash-float-icon" style="--splash-column:2;--splash-row:4"><img src="assets/splash-icons/coffee-cup.png" alt=""></span>
+        <span class="splash-float-icon" style="--splash-column:3;--splash-row:4"><img src="assets/splash-icons/notebook.png" alt=""></span>
+        <span class="splash-float-icon" style="--splash-column:4;--splash-row:4"><img src="assets/splash-icons/pen.png" alt=""></span>
+        <span class="splash-float-icon" style="--splash-column:5;--splash-row:4"><img src="assets/splash-icons/cinnamon-roll.png" alt=""></span>
+
+        <span class="splash-float-icon" style="--splash-column:1;--splash-row:5"><img src="assets/splash-icons/balloons.png" alt=""></span>
+        <span class="splash-float-icon" style="--splash-column:2;--splash-row:5"><img src="assets/splash-icons/avocado.png" alt=""></span>
+        <span class="splash-float-icon" style="--splash-column:3;--splash-row:5"><img src="assets/splash-icons/stopwatch.png" alt=""></span>
+        <span class="splash-float-icon" style="--splash-column:4;--splash-row:5"><img src="assets/splash-icons/boot.png" alt=""></span>
+        <span class="splash-float-icon" style="--splash-column:5;--splash-row:5"><img src="assets/splash-icons/batteries.png" alt=""></span>
+      </div>
+      <div class="splash-lockup">
+        <img class="splash-wordmark-gradient" src="assets/melia-wordmark-gradient.png" width="820" height="402" alt="Melia">
+      </div>
+    </div>
+
+    <header class="topbar">
+      <div class="brand-tools">
+        <button class="profile-menu-button" id="profileMenuButton" type="button" aria-label="Open navigation" aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenu" title="Open navigation">
+          <img class="glass-icon glass-icon--menu" src="assets/icons/glass/menu.svg" alt="">
+        </button>
+      </div>
+    </header>
+    <figure class="melia-agent-presence melia-agent-presence--global" aria-label="Melia profile">
+      <span class="melia-agent-avatar-frame"><img class="melia-agent-avatar" src="assets/melia-agent-appearance.jpg" width="736" height="736" alt="Melia"></span>
+      <figcaption>Melia</figcaption>
+    </figure>
+
+    <button class="nav-backdrop" id="navBackdrop" type="button" aria-label="Close navigation" hidden></button>
+    <nav class="profile-menu" id="profileMenu" role="menu" aria-label="Melia navigation" hidden>
+      <div class="drawer-hero">
+        <div class="profile-menu-header">
+          <img class="drawer-brand-mark" src="assets/melia-icon-192.png" width="192" height="192" alt="">
+          <span class="profile-menu-identity"><strong>Melia</strong></span>
+        </div>
+        <p class="drawer-section-label">WORKSPACE</p>
+        <button class="profile-menu-item is-active" type="button" role="menuitem" data-space-view="home">
+        <span class="menu-item-icon" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/house.svg" alt=""></span><span>Home</span><span class="menu-item-chevron" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/circle-arrow-right.svg" alt=""></span>
+        </button>
+        <button class="profile-menu-item" type="button" role="menuitem" data-space-view="calendar">
+          <span class="menu-item-icon" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/calendar.svg" alt=""></span><span>Calendar</span><span class="menu-item-chevron" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/circle-arrow-right.svg" alt=""></span>
+        </button>
+        <button class="profile-menu-item" type="button" role="menuitem" data-space-view="tasks">
+        <span class="menu-item-icon" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/tasks.svg" alt=""></span><span>Tasks</span><span class="menu-item-chevron" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/circle-arrow-right.svg" alt=""></span>
+        </button>
+      </div>
+      <button class="profile-menu-item" type="button" role="menuitem" data-space-view="ideas">
+        <span class="menu-item-icon" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/brightness-increase.svg" alt=""></span><span>Ideas</span><span class="menu-item-chevron" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/circle-arrow-right.svg" alt=""></span>
+      </button>
+      <button class="profile-menu-item" type="button" role="menuitem" data-space-view="approvals">
+        <span class="menu-item-icon" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/clipboard-check.svg" alt=""></span><span>Approvals</span><span class="menu-item-chevron" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/circle-arrow-right.svg" alt=""></span>
+      </button>
+      <button class="profile-menu-item" type="button" role="menuitem" data-space-view="talk">
+      <span class="menu-item-icon" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/msgs.svg" alt=""></span><span>Talk</span><span class="menu-item-chevron" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/circle-arrow-right.svg" alt=""></span>
+      </button>
+      <button class="profile-menu-item projects-menu-item" type="button" role="menuitem" data-space-view="projects">
+        <span class="menu-item-icon projects-folder-menu-icon" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/folder.svg" alt=""></span><span>Projects</span><span class="menu-item-chevron" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/circle-arrow-right.svg" alt=""></span>
+      </button>
+      <div class="drawer-more">
+        <div class="profile-menu-divider" aria-hidden="true"></div>
+        <p class="drawer-section-label">MORE</p>
+        <button class="profile-menu-item" id="profileQuickSettingsButton" type="button" role="menuitem"><span class="menu-item-icon" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/gear.svg" alt=""></span><span>Settings &amp; privacy</span><span class="menu-item-chevron" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/circle-arrow-right.svg" alt=""></span></button>
+        <button class="profile-menu-item" id="profileTransparencyButton" type="button" role="menuitem"><span class="menu-item-icon" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/circle-question.svg" alt=""></span><span>How Melia works</span><span class="menu-item-chevron" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/circle-arrow-right.svg" alt=""></span></button>
+        <button class="profile-menu-item" id="profileCallInfoButton" type="button" role="menuitem"><span class="menu-item-icon" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/connect.svg" alt=""></span><span>Internet calling</span><span class="menu-item-chevron" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/circle-arrow-right.svg" alt=""></span></button>
+      </div>
+      <button class="drawer-close-button" id="closeProfileMenu" type="button" role="menuitem" aria-label="Close navigation">
+        <span aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/close.svg" alt=""></span><span>Close</span>
+      </button>
+    </nav>
+
+    <section class="home-dashboard-screen" id="homeDashboardScreen" aria-labelledby="homeDashboardTitle">
+      <div class="home-dashboard-content">
+        <p class="day-eyebrow" id="homeTodayLabel">TODAY</p>
+        <h1 id="homeDashboardTitle">Home</h1>
+        <section class="home-summary-card" aria-labelledby="homeTasksTitle">
+          <span class="home-summary-icon" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/tasks.svg" alt=""></span>
+          <span class="home-summary-copy"><small>YOUR LIST</small><strong id="homeTasksTitle">Tasks for today</strong><span id="homeOpenTaskCount">2 open tasks</span></span>
+          <button class="home-open-button" type="button" data-space-view="tasks">View tasks <img class="glass-icon" src="assets/icons/glass/circle-arrow-right.svg" alt=""></button>
+        </section>
+        <button class="home-calendar-link" type="button" data-space-view="calendar">
+          <span><small>YOUR CALENDAR</small><strong>See the month at a glance</strong></span>
+          <img class="glass-icon" src="assets/icons/glass/calendar.svg" alt="">
+        </button>
+      </div>
+    </section>
+
+    <section class="calendar-screen" id="calendarScreen" aria-labelledby="calendarTitle" hidden>
+      <div class="calendar-content">
+        <h1 id="calendarTitle" class="sr-only">Calendar</h1>
+        <div class="calendar-widget-card">
+          <header class="calendar-widget-header">
+            <h2 id="calendarMonthLabel">Calendar</h2>
+            <div class="calendar-widget-controls">
+              <button class="calendar-month-button" id="calendarPreviousMonth" type="button" aria-label="Previous month"><span aria-hidden="true">‹</span></button>
+              <button class="calendar-month-button" id="calendarNextMonth" type="button" aria-label="Next month"><span aria-hidden="true">›</span></button>
+              <button class="calendar-add-button calendar-add-icon" id="calendarAddEventButton" type="button" aria-label="Add event" title="Add event"><span aria-hidden="true">+</span></button>
+            </div>
+          </header>
+
+          <div class="calendar-week-strip" id="calendarWeekStrip" aria-label="Select a day in the week"></div>
+          <section class="calendar-agenda" aria-labelledby="calendarAgendaTitle">
+            <h2 class="calendar-agenda-title sr-only" id="calendarAgendaTitle">Selected day</h2>
+            <span class="sr-only" id="calendarEventCount">Items for the selected day</span>
+            <div class="sr-only">
+              <span id="calendarSelectedWeekday"></span>
+              <strong id="calendarSelectedDayNumber"></strong>
+              <time id="calendarSelectedDate"></time>
+            </div>
+            <ol class="calendar-event-list" id="calendarEventList" aria-live="polite"></ol>
+            <form class="calendar-event-form" id="calendarEventForm" autocomplete="off" hidden>
+              <label class="calendar-event-title-label" for="calendarEventTitle">Event name</label>
+              <input id="calendarEventTitle" name="title" type="text" maxlength="100" placeholder="Event name" required>
+              <label class="calendar-event-time-label" for="calendarEventTime">Time</label>
+              <input id="calendarEventTime" name="time" type="time" value="09:00" step="900" required>
+              <div class="calendar-form-actions">
+                <button class="calendar-save-button" type="submit">Save event</button>
+                <button class="calendar-cancel-button" id="calendarCancelEventButton" type="button">Cancel</button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <section class="calendar-month-panel" id="calendarMonthPanel" aria-labelledby="calendarFullMonthTitle" hidden>
+          <header class="calendar-month-header">
+            <h2 id="calendarFullMonthTitle">Full month</h2>
+          </header>
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="calendar-days" id="calendarDays" role="group" aria-label="Dates in the selected month"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="home" aria-labelledby="homeTitle" hidden>
+      <div class="waveform" id="waveform" role="img" aria-label="Melia voice waveform">
+        <span class="wavebar" style="--height:16px;--tone:#2766cc;--glow:rgba(39,102,204,.34)"></span>
+        <span class="wavebar" style="--height:35px;--tone:#2a78e7;--glow:rgba(42,120,231,.34)"></span>
+        <span class="wavebar" style="--height:58px;--tone:#2d8bee;--glow:rgba(45,139,238,.33)"></span>
+        <span class="wavebar" style="--height:76px;--tone:#49a6f5;--glow:rgba(73,166,245,.34)"></span>
+        <span class="wavebar" style="--height:58px;--tone:#338bed;--glow:rgba(51,139,237,.33)"></span>
+        <span class="wavebar" style="--height:38px;--tone:#2269dc;--glow:rgba(34,105,220,.34)"></span>
+        <span class="wavebar" style="--height:17px;--tone:#1858bd;--glow:rgba(24,88,189,.34)"></span>
+      </div>
+
+      <div class="welcome">
+        <p class="greeting">Hi, I’m <span>Melia</span>.</p>
+        <h1 id="homeTitle">How can I help you today?</h1>
+        <p class="status-message" id="statusMessage" role="status" aria-live="polite" hidden></p>
+        <p class="last-turn" id="lastTurn" hidden>
+          <span class="last-speaker" id="lastSpeaker"></span>
+          <span class="last-text" id="lastText"></span>
+        </p>
+      </div>
+    </section>
+
+    <section class="my-day-screen" id="myDayScreen" aria-labelledby="myDayTitle" hidden>
+      <div class="task-screen-content">
+        <section class="day-main-card task-widget-card" aria-labelledby="myDayTitle">
+          <header class="task-widget-topbar">
+            <time class="task-widget-date" id="dayWidgetDate"></time>
+            <time class="task-widget-time" id="dayWidgetTime"></time>
+            <button class="day-done-button" id="dayDoneButton" type="button" aria-label="Done editing tasks">Done</button>
+          </header>
+          <div class="task-widget-body">
+            <h1 class="task-widget-title" id="myDayTitle">Things to do Today</h1>
+            <div class="day-task-list" id="dayTaskList" role="list" aria-live="polite"></div>
+            <div class="task-widget-actions">
+              <button class="day-manage-button" id="dayManageTasksButton" type="button" aria-controls="dayTaskForm" aria-expanded="false">Add/Edit Task</button>
+            </div>
+            <form class="day-task-form" id="dayTaskForm" autocomplete="off" hidden>
+              <div class="day-task-entry-row">
+                <label class="sr-only" for="dayTaskInput">Task</label>
+                <input id="dayTaskInput" type="text" maxlength="120" placeholder="Add a task…" enterkeyhint="done">
+                <button class="day-mic-button" id="dayVoiceButton" type="button" aria-label="Add a task by voice" aria-pressed="false" title="Add by voice">
+                  <img class="glass-icon" src="assets/icons/glass/headphones.svg" alt="">
+                </button>
+                <button class="day-add-button" type="submit" aria-label="Add task" title="Add task">
+                  <img class="glass-icon" src="assets/icons/glass/circle-copy-plus.svg" alt="">
+                </button>
+              </div>
+              <details class="day-task-reminder-details" id="dayTaskReminderDetails">
+                <summary>Set a reminder</summary>
+                <div class="day-task-reminder-fields">
+                  <label for="dayTaskReminderDate">Date<input id="dayTaskReminderDate" type="date"></label>
+                  <label for="dayTaskReminderTime">Time<input id="dayTaskReminderTime" type="time" step="60"></label>
+                </div>
+                <p>Android can alert you while Melia is closed after notifications are allowed. In a browser, Melia must stay open for a reminder alert.</p>
+              </details>
+              <p class="day-task-form-status" id="dayTaskFormStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="projects-screen" id="projectsScreen" aria-labelledby="projectsTitle" hidden>
+      <div class="projects-content">
+        <header class="projects-page-header">
+          <div class="projects-title-block">
+            <h1 id="projectsTitle">Projects</h1>
+          </div>
+          <span class="projects-heading-icon" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/folder.svg" alt=""></span>
+        </header>
+        <div class="projects-library-heading">
+          <div>
+            <h2 class="projects-library-title" id="projectsFolderTitle">Project folders</h2>
+          </div>
+          <span class="projects-library-count">03</span>
+        </div>
+        <section class="project-folder-grid" aria-labelledby="projectsFolderTitle">
+          <article class="project-folder-card" aria-labelledby="projectFolderMeliaTitle">
+            <div class="project-folder-art" aria-hidden="true"><img src="assets/project-folders/melia-browser-folder.webp" alt=""></div>
+            <div class="project-folder-copy">
+              <div><h2 id="projectFolderMeliaTitle">Melia</h2><p>Product &amp; experience</p></div>
+            </div>
+          </article>
+          <article class="project-folder-card" aria-labelledby="projectFolderBrandTitle">
+            <div class="project-folder-art" aria-hidden="true"><img src="assets/project-folders/brand-studio-folder.webp" alt=""></div>
+            <div class="project-folder-copy">
+              <div><h2 id="projectFolderBrandTitle">Brand studio</h2><p>Identity &amp; assets</p></div>
+            </div>
+          </article>
+          <article class="project-folder-card" aria-labelledby="projectFolderLaunchTitle">
+            <div class="project-folder-art project-folder-art--launch" aria-hidden="true"><img src="assets/project-folders/launch-planning-folder.webp" alt=""></div>
+            <div class="project-folder-copy">
+              <div><h2 id="projectFolderLaunchTitle">Launch planning</h2><p>Roadmap &amp; notes</p></div>
+            </div>
+          </article>
+        </section>
+      </div>
+    </section>
+
+    <section class="life-page ideas-screen" id="ideasScreen" aria-labelledby="ideasTitle" hidden>
+      <div class="life-page-content">
+        <header class="life-page-header">
+          <h1 id="ideasTitle">Ideas</h1>
+        </header>
+        <aside class="life-demo-note" role="note">
+          <span class="life-demo-note-mark">EXAMPLES</span>
+          <p><strong>Not from your accounts.</strong> No email, shopping, health or calendar service is connected. Adding an idea only creates a task in this tab.</p>
+        </aside>
+        <div class="idea-list" aria-label="Example ideas">
+          <article class="idea-card">
+            <span class="idea-card-icon" aria-hidden="true"><img class="idea-card-glyph" src="assets/icons/glass/receipt.svg" alt=""></span>
+            <div class="idea-card-copy">
+              <h2>Follow up on an airline refund</h2>
+              <p>Example: draft a polite check-in and keep a reminder to look again. Email isn't connected; nothing will be sent.</p>
+            </div>
+            <button class="idea-save-button" type="button" data-idea-task="Draft a follow-up about an airline refund"><img class="glass-icon" src="assets/icons/glass/circle-copy-plus.svg" alt=""><span>Add to tasks</span></button>
+          </article>
+          <article class="idea-card">
+            <span class="idea-card-icon" aria-hidden="true"><img class="idea-card-glyph" src="assets/icons/glass/cart.svg" alt=""></span>
+            <div class="idea-card-copy">
+              <h2>Compare stroller options under $300</h2>
+              <p>Example: shortlist a few options and explain the trade-offs. Shopping sources aren't connected, so no listings are being monitored.</p>
+            </div>
+            <button class="idea-save-button" type="button" data-idea-task="Compare stroller options under $300"><img class="glass-icon" src="assets/icons/glass/circle-copy-plus.svg" alt=""><span>Add to tasks</span></button>
+          </article>
+          <article class="idea-card">
+            <span class="idea-card-icon" aria-hidden="true"><img class="idea-card-glyph" src="assets/icons/glass/shoe.svg" alt=""></span>
+            <div class="idea-card-copy">
+              <h2>Build a half-marathon training plan</h2>
+              <p>Example: outline a gradual 10-week schedule. Health and calendar data aren't connected, so this isn't personalized.</p>
+            </div>
+            <button class="idea-save-button" type="button" data-idea-task="Review a 10-week half-marathon training plan"><img class="glass-icon" src="assets/icons/glass/circle-copy-plus.svg" alt=""><span>Add to tasks</span></button>
+          </article>
+          <article class="idea-card">
+            <span class="idea-card-icon" aria-hidden="true"><img class="idea-card-glyph" src="assets/icons/glass/dining.svg" alt=""></span>
+            <div class="idea-card-copy">
+              <h2>Plan an anniversary dinner</h2>
+              <p>Example: shortlist restaurants and prepare a reservation request. Booking services aren't connected; Melia won't reserve a table.</p>
+            </div>
+            <button class="idea-save-button" type="button" data-idea-task="Plan an anniversary dinner"><img class="glass-icon" src="assets/icons/glass/circle-copy-plus.svg" alt=""><span>Add to tasks</span></button>
+          </article>
+          <article class="idea-card">
+            <span class="idea-card-icon" aria-hidden="true"><img class="idea-card-glyph" src="assets/icons/glass/mail.svg" alt=""></span>
+            <div class="idea-card-copy">
+              <h2>Prepare an RSVP for an invitation</h2>
+              <p>Example: draft a reply for you to review. No invitations are being read, and nothing will be sent.</p>
+            </div>
+            <button class="idea-save-button" type="button" data-idea-task="Draft a reply to an invitation"><img class="glass-icon" src="assets/icons/glass/circle-copy-plus.svg" alt=""><span>Add to tasks</span></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="life-page approvals-screen" id="approvalsScreen" aria-labelledby="approvalsTitle" hidden>
+      <div class="life-page-content">
+        <header class="life-page-header">
+          <h1 id="approvalsTitle">Approvals</h1>
+        </header>
+        <aside class="life-demo-note" role="note">
+          <span class="life-demo-note-mark">DEMO ONLY</span>
+          <p><strong>These are examples.</strong> Allow or Deny only records a choice in this tab—no email is sent and no purchase or booking is made.</p>
+        </aside>
+        <div class="approval-list" aria-label="Sample requests awaiting review">
+          <article class="approval-card" data-approval-kind="purchase">
+            <header class="approval-card-header">
+              <span class="approval-card-icon" aria-hidden="true"><img class="approval-card-glyph" src="assets/icons/glass/cart.svg" alt=""></span>
+              <div class="approval-card-title">
+                <p class="approval-example-label">SAMPLE PURCHASE REQUEST</p>
+                <h2>Compact-fold stroller option</h2>
+              </div>
+              <span class="approval-amount">$80</span>
+            </header>
+            <p class="approval-card-description">Example only. No shop, product listing or checkout is connected.</p>
+            <details class="approval-details">
+              <summary>Review item details <span class="approval-detail-arrow" aria-hidden="true">⌄</span></summary>
+              <div class="approval-detail-lines"><span>Sample item</span><strong>Compact-fold stroller</strong><span>Estimated total</span><strong>$80.00</strong></div>
+            </details>
+            <div class="approval-total"><span>Estimated total</span><strong>$80.00</strong></div>
+            <div class="approval-actions">
+              <button class="approval-choice approval-choice--deny" type="button" data-approval-action="deny">Deny</button>
+              <button class="approval-choice approval-choice--allow" type="button" data-approval-action="allow">Allow</button>
+            </div>
+            <p class="approval-result" role="status" aria-live="polite">Sample request — no purchase placed.</p>
+          </article>
+          <article class="approval-card" data-approval-kind="email">
+            <header class="approval-card-header">
+              <span class="approval-card-icon approval-card-icon--email" aria-hidden="true"><img class="approval-card-glyph" src="assets/icons/glass/mail.svg" alt=""></span>
+              <div class="approval-card-title">
+                <p class="approval-example-label">SAMPLE EMAIL DRAFT</p>
+                <h2>Airline refund follow-up</h2>
+              </div>
+            </header>
+            <p class="approval-card-description">Example draft only. No email account or recipient is connected.</p>
+            <details class="approval-details">
+              <summary>Preview message <span class="approval-detail-arrow" aria-hidden="true">⌄</span></summary>
+              <div class="approval-email-preview"><p><strong>To:</strong> Sample recipient (not connected)</p><p><strong>Subject:</strong> Refund status</p><p>Hello, I'm following up to ask about the status of my refund. Could you please share an update? Thank you.</p></div>
+            </details>
+            <div class="approval-actions">
+              <button class="approval-choice approval-choice--deny" type="button" data-approval-action="deny">Deny</button>
+              <button class="approval-choice approval-choice--allow" type="button" data-approval-action="allow">Allow</button>
+            </div>
+            <p class="approval-result" role="status" aria-live="polite">Sample draft — no email sent.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="day-toast" id="dayToast" role="status" aria-live="polite"></div>
+
+    <footer class="controls" hidden>
+      <button class="talk-button" id="talkButton" type="button" aria-label="Start talking to Melia" aria-pressed="false">
+        <img class="glass-icon" src="assets/icons/glass/headphones.svg" alt="">
+        <span class="talk-divider" aria-hidden="true"></span>
+        <span id="talkLabel">Talk</span>
+      </button>
+      <nav class="secondary-actions" aria-label="More Melia options">
+        <button class="quiet-link" id="textInsteadButton" type="button" aria-haspopup="dialog" aria-controls="textDialog">Type instead</button>
+        <button class="quiet-link" id="updatesButton" type="button" aria-haspopup="dialog" aria-controls="updatesDialog">How Melia keeps you informed</button>
+      </nav>
+    </footer>
+
+  </main>
+
+  <dialog class="modal quick-settings-dialog" id="quickSettingsDialog" aria-labelledby="quickSettingsTitle">
+    <section class="sheet quick-settings-sheet">
+      <header class="sheet-header">
+        <div><p class="sheet-eyebrow">YOUR WORKSPACE</p><h2 id="quickSettingsTitle">Quick settings</h2></div>
+        <button class="close-button" type="button" data-close-dialog="quickSettingsDialog" aria-label="Close quick settings"><img class="glass-icon" src="assets/icons/glass/close.svg" alt=""></button>
+      </header>
+      <div class="quick-settings-list">
+        <div class="quick-setting-row">
+          <span class="quick-setting-icon" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/image.svg" alt=""></span>
+          <span class="quick-setting-copy"><strong>Random office backgrounds</strong><small>Choose a scene at launch and keep it while you navigate.</small></span>
+          <button class="settings-switch" id="ambientScenesToggle" type="button" role="switch" aria-checked="true" aria-label="Random office backgrounds"><span class="settings-switch-knob"></span><span class="settings-switch-state">On</span></button>
+        </div>
+        <div class="quick-setting-row">
+          <span class="quick-setting-icon" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/brightness-increase.svg" alt=""></span>
+          <span class="quick-setting-copy"><strong>Reduce motion</strong><small>Keep interface movement to a minimum.</small></span>
+          <button class="settings-switch" id="reduceMotionToggle" type="button" role="switch" aria-checked="false" aria-label="Reduce motion"><span class="settings-switch-knob"></span><span class="settings-switch-state">Off</span></button>
+        </div>
+        <div class="quick-setting-row floating-overlay-setting-row">
+          <span class="quick-setting-icon" aria-hidden="true"><img class="glass-icon" src="assets/icons/glass/laptop-mobile.svg" alt=""></span>
+          <span class="quick-setting-copy"><strong>Floating sidebar</strong><small id="floatingOverlayStatus">Shortcuts over other apps while Melia is in use.</small></span>
+          <button class="settings-switch" id="floatingOverlayToggle" type="button" role="switch" aria-checked="false" aria-label="Floating Melia sidebar"><span class="settings-switch-knob"></span><span class="settings-switch-state">Off</span></button>
+        </div>
+      </div>
+      <section class="settings-data-note" aria-label="Privacy and data scope" tabindex="-1">
+        <p class="settings-data-heading">Local data & privacy</p>
+        <p>Tasks, calendar items, reminders, and the activity log are stored on this device. They are not synced to an account.</p>
+        <p>Gmail and Google Calendar are not connected. No messages or events have been read or changed.</p>
+      </section>
+      <section class="phase-one-connections" aria-labelledby="phaseOneConnectionsTitle">
+        <header class="phase-one-section-header">
+          <div><p class="sheet-eyebrow">PHASE ONE · CONNECTIONS</p><h3 id="phaseOneConnectionsTitle">Services & permissions</h3></div>
+        </header>
+        <article class="phase-one-service-card">
+          <div class="phase-one-service-heading"><strong>Gmail</strong><span class="service-status-pill" id="gmailConnectionStatus">Not connected</span></div>
+          <p>Melia has not read any mail. Future access will be opt-in and read-only by default; no delete, archive, label changes, or sends.</p>
+        </article>
+        <article class="phase-one-service-card">
+          <div class="phase-one-service-heading"><strong>Google Calendar</strong><span class="service-status-pill" id="calendarConnectionStatus">Not connected</span></div>
+          <p>No events have been imported or changed. Calendar access will require separate Google consent.</p>
+        </article>
+        <article class="phase-one-service-card phase-one-reminder-service">
+          <div class="phase-one-service-heading"><strong>Device reminders</strong><span class="service-status-pill" id="reminderPermissionStatus">Checking…</span></div>
+          <p id="reminderPermissionHelp">Reminders stay on this device. Android alerts can work while Melia is closed; browser alerts require Melia to remain open.</p>
+          <button class="settings-permission-button" id="enableRemindersButton" type="button">Enable notifications</button>
+        </article>
+        <p class="phase-one-scope-note">Email drafts and sends are not enabled. When draft workflows are added, every send will require your approval of the exact recipient, subject, and final message.</p>
+      </section>
+      <section class="phase-one-activity" aria-labelledby="activityLogTitle">
+        <header class="phase-one-activity-header">
+          <div><h3 id="activityLogTitle">Recent activity</h3><p>Stored on this device; message and event content is not copied into this log.</p></div>
+          <button id="clearActivityLogButton" type="button" aria-label="Clear recent activity">Clear</button>
+        </header>
+        <ol class="phase-one-activity-list" id="activityLogList" aria-live="polite"><li class="activity-log-empty">No activity yet.</li></ol>
+      </section>
+      <button class="settings-link-button" id="quickTransparencyButton" type="button">How Melia keeps you informed <img class="glass-icon" src="assets/icons/glass/circle-arrow-right.svg" alt="" aria-hidden="true"></button>
+      <button class="sheet-primary" type="button" data-close-dialog="quickSettingsDialog">Done</button>
+    </section>
+  </dialog>
+
+  <dialog class="modal" id="textDialog" aria-labelledby="textDialogTitle">
+    <section class="sheet">
+      <header class="sheet-header">
+        <div>
+          <h2 id="textDialogTitle">Talk to Melia</h2>
+        </div>
+        <button class="close-button" type="button" data-close-dialog="textDialog" aria-label="Close text conversation"><img class="glass-icon" src="assets/icons/glass/close.svg" alt=""></button>
+      </header>
+      <div class="conversation-log" id="conversationLog" role="log" aria-live="polite" aria-relevant="additions text">
+      </div>
+      <form class="message-form" id="messageForm" autocomplete="off">
+        <label class="sr-only" for="messageInput">Message Melia</label>
+        <input id="messageInput" name="message" type="text" maxlength="4000" placeholder="Write a message…" enterkeyhint="send" required>
+        <button class="image-button" id="imageButton" type="button" aria-label="Create an image from your prompt">Image</button>
+        <button class="send-button" type="submit">Send</button>
+      </form>
+    </section>
+  </dialog>
+
+  <dialog class="modal" id="authDialog" aria-labelledby="authDialogTitle">
+    <section class="sheet auth-sheet">
+      <header class="sheet-header">
+        <div><h2 id="authDialogTitle">Sign in to Melia</h2></div>
+        <button class="close-button" type="button" data-close-dialog="authDialog" aria-label="Close sign-in"><img class="glass-icon" src="assets/icons/glass/close.svg" alt=""></button>
+      </header>
+      <form class="auth-form" id="authForm" autocomplete="on">
+        <label for="authEmail">Email</label>
+        <input id="authEmail" name="email" type="email" autocomplete="username" required>
+        <label for="authPassword">Password</label>
+        <input id="authPassword" name="password" type="password" autocomplete="current-password" required>
+        <p id="authStatus" class="auth-status" role="status" aria-live="polite" hidden></p>
+        <button class="sheet-primary" type="submit">Sign in</button>
+      </form>
+    </section>
+  </dialog>
+
+  <dialog class="modal" id="callDialog" aria-labelledby="callDialogTitle">
+    <section class="sheet">
+      <header class="sheet-header">
+        <div>
+          <p class="sheet-eyebrow">MELIA CALLS</p>
+          <h2 id="callDialogTitle">Internet calling</h2>
+        </div>
+        <button class="close-button" type="button" data-close-dialog="callDialog" aria-label="Close call information"><img class="glass-icon" src="assets/icons/glass/close.svg" alt=""></button>
+      </header>
+      <p class="sheet-copy">In-app calling is not connected in this build yet.</p>
+      <p class="sheet-copy muted">When available, calls will use a Melia app identity—not a phone number. A scheduled invitation will wait for you to accept or decline.</p>
+      <button class="sheet-primary" type="button" data-close-dialog="callDialog">Close</button>
+    </section>
+  </dialog>
+
+  <dialog class="modal" id="updatesDialog" aria-labelledby="updatesDialogTitle">
+    <section class="sheet">
+      <header class="sheet-header">
+        <div>
+          <p class="sheet-eyebrow">TRANSPARENCY</p>
+          <h2 id="updatesDialogTitle">How Melia keeps you informed</h2>
+        </div>
+        <button class="close-button" type="button" data-close-dialog="updatesDialog" aria-label="Close information"><img class="glass-icon" src="assets/icons/glass/close.svg" alt=""></button>
+      </header>
+      <div class="policy-list">
+        <article><h3>Email</h3><p>Client emails always wait for your approval. Your private inbox report is planned for 6:00 a.m., noon, and 9:00 p.m.; it will start only after you approve its address and format.</p></article>
+        <article><h3>Apps</h3><p>Opening a selected app hands control back to you. Any permitted action must be approved first.</p></article>
+        <article><h3>Calls</h3><p>Internet calls use a Melia identity. Scheduled invitations require you to accept or decline; they are never auto-answered.</p></article>
+        <article><h3>Voice & privacy</h3><p>The microphone starts only when you tap Talk. This prototype keeps the transcript in memory for this tab; it does not save conversation history.</p></article>
+      </div>
+      <div class="connection-status" aria-live="polite">
+        <p>Gmail and daily reports are not connected yet. Reports are planned for 6:00 a.m., noon, and 9:00 p.m. Nairobi time.</p>
+        <p>App access and calls are not connected yet.</p>
+      </div>
+      <button class="sheet-primary" type="button" data-close-dialog="updatesDialog">Close</button>
+    </section>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

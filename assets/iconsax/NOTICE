@@ -1,0 +1,84 @@
+iconsax-react-zethic
+====================
+
+This project is a fork and enhancement of iconsax-react by Erfan Khadivar.
+
+Original Project
+----------------
+Project Name: iconsax-react
+Repository: https://github.com/rendinjast/iconsax-react
+Author: Erfan Khadivar
+Email: rendinjast@gmail.com, hi@erfan.ee
+License: MIT
+Copyright: (c) Erfan Khadivar, 2020-2024
+
+Original Website: https://iconsax.erfan.ee/
+
+Description
+-----------
+The original iconsax-react project provides 1,000+ carefully crafted icons in 6
+different styles (Linear, Outline, TwoTone, Bulk, Broken, Bold) for React and
+React Native applications. All icons are designed on a 24px grid system.
+
+Zethic's Enhancements
+---------------------
+This fork, maintained by Zethic (2024-2025), includes the following enhancements:
+
+1. Critical Bug Fixes:
+   - Fixed array validation bug in icon generation that could cause runtime errors
+   - Fixed typo in variable name (newChidlren → newChildren)
+   - Added null/undefined checks to prevent crashes during generation
+
+2. Improved Error Handling:
+   - Added comprehensive try-catch blocks for SVG parsing
+   - Configured Cheerio with proper XML parsing options
+   - Implemented graceful fallback mechanisms
+
+3. Infrastructure Improvements:
+   - GitHub Actions CI/CD pipeline for automated publishing
+   - Enhanced build reliability with better error handling
+   - Standardized Node.js version (22.16.0) for consistent builds
+
+4. Documentation Enhancements:
+   - Expanded README with detailed setup and troubleshooting sections
+   - Complete icon catalog with all 1,000+ icons categorized
+   - Enhanced usage examples
+   - Added development guide for monorepo
+
+5. Package Configuration:
+   - Updated for npm publishing under @zethictech scope
+   - Improved package metadata
+   - Better publishConfig for distribution
+
+Attribution
+-----------
+We are grateful to Erfan Khadivar for creating the original iconsax icon library
+and making it available as open source under the MIT License. This fork builds
+upon that excellent foundation while adding reliability improvements and
+enhanced documentation.
+
+The core icon designs, SVG files, and the fundamental architecture remain the
+work of Erfan Khadivar. Zethic's contributions focus on code quality, error
+handling, infrastructure, and documentation.
+
+License
+-------
+This project maintains the MIT License of the original work. See LICENSE file
+for the full license text including both copyright holders.
+
+Third-Party Components
+----------------------
+This project uses the following third-party libraries:
+- cheerio: MIT License
+- camelcase: MIT License
+- lerna: MIT License
+- rollup and plugins: Various licenses (see package.json)
+- React: MIT License
+
+For a complete list of dependencies and their licenses, see package.json
+and the respective package documentation.
+
+Contact
+-------
+Zethic Team
+Repository: https://github.com/ZethicTech/iconsax-react-zethic

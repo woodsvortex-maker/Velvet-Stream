@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <defs>
+    <linearGradient id="close-face" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7DDCFF"/>
+      <stop offset=".52" stop-color="#8298FF"/>
+      <stop offset="1" stop-color="#B47BEC"/>
+    </linearGradient>
+    <linearGradient id="close-glint" x1="12" y1="3" x2="12" y2="12" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="close-shadow" x="-35%" y="-35%" width="170%" height="180%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1"/>
+      <feOffset dy=".8"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#close-shadow)">
+    <circle cx="12" cy="11.5" r="8.6" fill="url(#close-face)"/>
+    <path d="M4.2 11.3a7.8 7.8 0 0 1 15.6 0" stroke="url(#close-glint)" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="12" cy="11.5" r="8.25" stroke="#fff" stroke-opacity=".75" stroke-width=".7"/>
+    <path d="m9 8.5 6 6m0-6-6 6" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>
+  </g>
+</svg>

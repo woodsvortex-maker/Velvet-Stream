@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+<defs>
+  <linearGradient id="menu-glass" x1="3" y1="4" x2="21" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#91D9FF"/><stop offset=".5" stop-color="#6C8CFF"/><stop offset="1" stop-color="#C47CFF"/></linearGradient>
+  <linearGradient id="menu-glint" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="menu-shadow" x="-25%" y="-50%" width="150%" height="200%"><feGaussianBlur in="SourceAlpha" stdDeviation=".65"/><feOffset dy=".55"/><feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g filter="url(#menu-shadow)" fill="url(#menu-glass)">
+ <rect x="4" y="5.1" width="16" height="2.4" rx="1.2"/><rect x="4" y="10.8" width="16" height="2.4" rx="1.2"/><rect x="4" y="16.5" width="16" height="2.4" rx="1.2"/>
+</g>
+<g fill="url(#menu-glint)" opacity=".8">
+ <rect x="4.7" y="5.25" width="14.6" height=".52" rx=".26"/><rect x="4.7" y="10.95" width="14.6" height=".52" rx=".26"/><rect x="4.7" y="16.65" width="14.6" height=".52" rx=".26"/>
+</g>
+</svg>
