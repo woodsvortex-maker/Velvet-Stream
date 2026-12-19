@@ -105,7 +105,7 @@
   let reduceMotionEnabled = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
   let lastProfileTrigger = profileMenuButton;
   let lastNativeOverlayState = null;
-  const officeScenes = [
+  const ambientScenes = [
     { name: 'Dark wood studio', src: 'assets/office-scenes/dark-wood-studio.jpg' },
     { name: 'Minimal grey office', src: 'assets/office-scenes/minimal-grey-office.jpg' },
     { name: 'Monochrome study', src: 'assets/office-scenes/monochrome-study.jpg' },
@@ -117,7 +117,25 @@
     { name: 'Warm minimal desk', src: 'assets/office-scenes/warm-minimal-desk.jpg' },
     { name: 'City ember towers', src: 'assets/office-scenes/city-ember-towers.jpg' },
     { name: 'Misty night city', src: 'assets/office-scenes/misty-night-city.jpg' },
-    { name: 'Monochrome orange towers', src: 'assets/office-scenes/monochrome-orange-towers.jpg' }
+    { name: 'Monochrome orange towers', src: 'assets/office-scenes/monochrome-orange-towers.jpg' },
+    { name: 'Time for the comeback', src: 'assets/office-scenes/motivational/comeback-runner.jpg' },
+    { name: 'I always win', src: 'assets/office-scenes/motivational/always-win.jpg' },
+    { name: 'Take the risk', src: 'assets/office-scenes/motivational/take-the-risk.jpg' },
+    { name: 'They won’t care until you win', src: 'assets/office-scenes/motivational/win-runner.jpg' },
+    { name: 'Learn, build, grow', src: 'assets/office-scenes/motivational/learn-build-grow.jpg' },
+    { name: 'God always has a plan', src: 'assets/office-scenes/motivational/god-has-a-plan.jpg' },
+    { name: 'A better version of you', src: 'assets/office-scenes/motivational/better-version.jpg' },
+    { name: 'No risk, no glory', src: 'assets/office-scenes/motivational/no-risk-no-glory.jpg' },
+    { name: 'Better things take time', src: 'assets/office-scenes/motivational/keep-going.jpg' },
+    { name: 'Glass towers', src: 'assets/office-scenes/motivational/glass-towers.jpg' },
+    { name: 'Red tower', src: 'assets/office-scenes/motivational/red-tower.jpg' },
+    { name: 'Think outside the box', src: 'assets/office-scenes/motivational/think-outside-wall.jpg' },
+    { name: 'Discipline', src: 'assets/office-scenes/motivational/discipline-collage.jpg' },
+    { name: 'Fail, but never quit', src: 'assets/office-scenes/motivational/never-quit.jpg' },
+    { name: 'Make money', src: 'assets/office-scenes/motivational/make-money.jpg' },
+    { name: 'Work hard, chill smart', src: 'assets/office-scenes/motivational/work-hard-chill-smart.jpg' },
+    { name: 'Loneliness', src: 'assets/office-scenes/motivational/loneliness.jpg' },
+    { name: 'Think outside the box', src: 'assets/office-scenes/motivational/think-outside-typography.jpg' }
   ];
   const DAY_TASKS_STORAGE_KEY = 'melia.tasks.v1';
   const ACTIVITY_STORAGE_KEY = 'melia.activity.v1';
@@ -544,13 +562,13 @@
     }).catch(() => showDayToast('Could not request browser notification permission.'));
   }
 
-  function chooseRandomOfficeScene() {
-    if (!ambientScenesEnabled || !ambientSceneA || !ambientSceneB || officeScenes.length < 1) return;
-    const candidates = officeScenes.map((_, index) => index).filter(index => index !== currentSceneIndex);
+  function chooseRandomAmbientScene() {
+    if (!ambientScenesEnabled || !ambientSceneA || !ambientSceneB || ambientScenes.length < 1) return;
+    const candidates = ambientScenes.map((_, index) => index).filter(index => index !== currentSceneIndex);
     const nextIndex = candidates[Math.floor(Math.random() * candidates.length)];
     const nextLayer = activeSceneLayer === ambientSceneA ? ambientSceneB : ambientSceneA;
-    nextLayer.style.backgroundImage = `url("${officeScenes[nextIndex].src}")`;
-    nextLayer.dataset.sceneName = officeScenes[nextIndex].name;
+    nextLayer.style.backgroundImage = `url("${ambientScenes[nextIndex].src}")`;
+    nextLayer.dataset.sceneName = ambientScenes[nextIndex].name;
     nextLayer.classList.add('is-active');
     if (activeSceneLayer) activeSceneLayer.classList.remove('is-active');
     activeSceneLayer = nextLayer;
@@ -1733,11 +1751,11 @@
     setSwitchState(ambientScenesToggle, ambientScenesEnabled);
     document.body.classList.toggle('ambient-scenes-off', !ambientScenesEnabled);
   });
-  officeScenes.forEach(scene => {
+  ambientScenes.forEach(scene => {
     const image = new Image();
     image.src = scene.src;
   });
-  chooseRandomOfficeScene();
+  chooseRandomAmbientScene();
   setSwitchState(ambientScenesToggle, ambientScenesEnabled);
 
   reduceMotionToggle?.addEventListener('click', () => {

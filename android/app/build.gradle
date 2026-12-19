@@ -2,9 +2,9 @@ plugins {
     id 'com.android.application'
 }
 
-def rawSupabaseUrl = (project.findProperty('meliaSupabaseUrl') ?: System.getenv('MELIA_SUPABASE_URL') ?: 'https://trqdwsefhrvilhnkxxdm.supabase.co').toString().replaceAll('/+$', '')
-def rawPublishableKey = (project.findProperty('meliaSupabasePublishableKey') ?: System.getenv('MELIA_SUPABASE_PUBLISHABLE_KEY') ?: 'sb_publishable_GGuVbALL5sf63cJ1Sg3Iiw_ynvVaKLn').toString()
-def rawFunctionUrl = (project.findProperty('meliaApiBaseUrl') ?: "${rawSupabaseUrl}/functions/v1/melia-chat").toString().replaceAll('/+$', '')
+def rawSupabaseUrl = (project.findProperty('meliaSupabaseUrl') ?: System.getenv('MELIA_SUPABASE_URL') ?: '').toString().replaceAll('/+$', '')
+def rawPublishableKey = (project.findProperty('meliaSupabasePublishableKey') ?: System.getenv('MELIA_SUPABASE_PUBLISHABLE_KEY') ?: '').toString()
+def rawFunctionUrl = (project.findProperty('meliaApiBaseUrl') ?: System.getenv('MELIA_API_BASE_URL') ?: (rawSupabaseUrl ? "${rawSupabaseUrl}/functions/v1/melia-chat" : '')).toString().replaceAll('/+$', '')
 def rawImageApiUrl = (project.findProperty('meliaImageApiUrl') ?: System.getenv('MELIA_IMAGE_API_URL') ?: '').toString().replaceAll('/+$', '')
 def escapeBuildConfig = { value -> value.toString().replace('\\', '\\\\').replace('"', '\\"') }
 
@@ -16,8 +16,8 @@ android {
         applicationId 'com.melia.app'
         minSdk 26
         targetSdk 35
-        versionCode 30
-        versionName '0.5.13'
+        versionCode 31
+        versionName '0.5.14'
         buildConfigField 'String', 'MELIA_SUPABASE_URL', '"' + escapeBuildConfig(rawSupabaseUrl) + '"'
         buildConfigField 'String', 'MELIA_SUPABASE_PUBLISHABLE_KEY', '"' + escapeBuildConfig(rawPublishableKey) + '"'
         buildConfigField 'String', 'MELIA_API_BASE_URL', '"' + escapeBuildConfig(rawFunctionUrl) + '"'

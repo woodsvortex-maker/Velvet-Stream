@@ -659,7 +659,7 @@ body.navigation-open { overflow: hidden; }
   .day-task-form { margin-top: 9px; }
 }
 
-/* Random, cross-fading office scenes (the original Melia background treatment). */
+/* Random, cross-fading ambient backgrounds; dark wash keeps app content readable. */
 body {
   position: relative;
   isolation: isolate;

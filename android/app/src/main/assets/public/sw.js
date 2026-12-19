@@ -1,4 +1,4 @@
-const CACHE_NAME = 'melia-shell-v44-phase-one-foundation';
+const CACHE_NAME = 'melia-shell-v45-motivational-backgrounds';
 const APP_SHELL = [
   '/',
   '/styles.css',
@@ -82,6 +82,24 @@ const APP_SHELL = [
   '/assets/office-scenes/city-ember-towers.jpg',
   '/assets/office-scenes/misty-night-city.jpg',
   '/assets/office-scenes/monochrome-orange-towers.jpg',
+  '/assets/office-scenes/motivational/comeback-runner.jpg',
+  '/assets/office-scenes/motivational/always-win.jpg',
+  '/assets/office-scenes/motivational/take-the-risk.jpg',
+  '/assets/office-scenes/motivational/win-runner.jpg',
+  '/assets/office-scenes/motivational/learn-build-grow.jpg',
+  '/assets/office-scenes/motivational/god-has-a-plan.jpg',
+  '/assets/office-scenes/motivational/better-version.jpg',
+  '/assets/office-scenes/motivational/no-risk-no-glory.jpg',
+  '/assets/office-scenes/motivational/keep-going.jpg',
+  '/assets/office-scenes/motivational/glass-towers.jpg',
+  '/assets/office-scenes/motivational/red-tower.jpg',
+  '/assets/office-scenes/motivational/think-outside-wall.jpg',
+  '/assets/office-scenes/motivational/discipline-collage.jpg',
+  '/assets/office-scenes/motivational/never-quit.jpg',
+  '/assets/office-scenes/motivational/make-money.jpg',
+  '/assets/office-scenes/motivational/work-hard-chill-smart.jpg',
+  '/assets/office-scenes/motivational/loneliness.jpg',
+  '/assets/office-scenes/motivational/think-outside-typography.jpg',
   '/assets/project-folders/melia-browser-folder.webp',
   '/assets/project-folders/brand-studio-folder.webp',
   '/assets/project-folders/launch-planning-folder.webp'

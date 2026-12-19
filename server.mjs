@@ -255,6 +255,18 @@ const staticFiles = new Map([
   ['/design/melia-splash-brush.png', ['design/melia-splash-brush.png', 'image/png']],
 ]);
 
+const motivationalScenes = [
+  'comeback-runner.jpg', 'always-win.jpg', 'take-the-risk.jpg', 'win-runner.jpg',
+  'learn-build-grow.jpg', 'god-has-a-plan.jpg', 'better-version.jpg', 'no-risk-no-glory.jpg',
+  'keep-going.jpg', 'glass-towers.jpg', 'red-tower.jpg', 'think-outside-wall.jpg',
+  'discipline-collage.jpg', 'never-quit.jpg', 'make-money.jpg', 'work-hard-chill-smart.jpg',
+  'loneliness.jpg', 'think-outside-typography.jpg',
+];
+for (const scene of motivationalScenes) {
+  const file = `assets/office-scenes/motivational/${scene}`;
+  staticFiles.set(`/${file}`, [file, 'image/jpeg']);
+}
+
 // Keep the SVG/PNG paths explicitly allowlisted so the browser shell can load its
 // self-hosted colorful glass icons without exposing arbitrary workspace files.
 const glassSvgIcons = [
